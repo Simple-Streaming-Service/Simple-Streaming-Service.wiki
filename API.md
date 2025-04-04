@@ -50,6 +50,8 @@ API данного видеосервиса организовано следу�
     ```http
     POST /api/v1/user/auth HTTP/1.1
     CSRF-Token: <token> // Csrf токен для защиты от CSRF атак
+    Content-Type: application/json
+    Accept: application/json
     Body: {
         "username": "username or email",
         "password": "password"
@@ -69,6 +71,7 @@ API данного видеосервиса организовано следу�
     ```http
     POST /api/v1/user/exit HTTP/1.1
     CSRF-Token: <token> // Csrf токен для защиты от CSRF атак
+    Accept: application/json
     ``` 
     В случае успеха возврашается сообщение:
     ```json
@@ -82,6 +85,8 @@ API данного видеосервиса организовано следу�
      ```http
      POST /api/v1/user/create HTTP/1.1
      CSRF-Token: <token> // Csrf токен для защиты от CSRF атак
+     Content-Type: application/json
+     Accept: application/json
      Body: {
           "username": "username",
           "email": "email",
@@ -100,6 +105,8 @@ API данного видеосервиса организовано следу�
 4. #### **Изменение пароля**  
      ```http
      PATCH /api/v1/user/password/update HTTP/1.1
+     Content-Type: application/json
+     Accept: application/json
      Body: {
           "old_password": "old password",
           "new_password": "new password"
@@ -119,6 +126,8 @@ API данного видеосервиса организовано следу�
 5. #### **Изменение имени пользователя**  
      ```http
      PATCH /api/v1/user/username/update HTTP/1.1
+     Content-Type: application/json
+     Accept: application/json
      Body: {
           "username": "new username"
      }
@@ -136,6 +145,8 @@ API данного видеосервиса организовано следу�
 6. #### **Изменение email**  
      ```http
      PATCH /api/v1/user/email/update HTTP/1.1
+     Content-Type: application/json
+     Accept: application/json
      Body: {
           "email": "new email"
      }
@@ -153,6 +164,8 @@ API данного видеосервиса организовано следу�
 7. #### **Создание профиля стримера**  
      ```http
      POST /api/v1/user/profile/create HTTP/1.1
+     Content-Type: application/json
+     Accept: application/json
      Body: {
           "stream_name": "name"
      }
@@ -171,6 +184,7 @@ API данного видеосервиса организовано следу�
 8. #### **Получение токена стримера**
     ```http
     GET /api/v1/user/profile/token HTTP/1.1
+    Accept: application/json
     ``` 
     В случае успеха возврашается сообщение:
     ```json
@@ -185,6 +199,7 @@ API данного видеосервиса организовано следу�
 9. #### **Регенерация токена стримера**
     ```http
     POST /api/v1/user/profile/token/regenerate HTTP/1.1
+    Accept: application/json
     ``` 
     В случае успеха возврашается сообщение:
     ```json
@@ -199,6 +214,8 @@ API данного видеосервиса организовано следу�
 10. #### **Обновление имени стрима**
     ```http
     PATCH /api/v1/user/profile/name/update HTTP/1.1
+    Content-Type: application/json
+    Accept: application/json
     Body: {
         "stream_name": "new name"
     }
@@ -216,7 +233,8 @@ API данного видеосервиса организовано следу�
     * Stream name change error! - Произошла ошибка обновления имени стрима. При данной ошибке в сообщении есть exception с информацией о том, что именно пошло не так. (пока так, пока не будет переписано api на neo4j)
 11. #### **Список подписок пользователя**
     ```http
-        GET /api/v1/user/subscriptions HTTP/1.1
+    GET /api/v1/user/subscriptions HTTP/1.1
+    Accept: application/json
     ```
     В случае успеха возврашается сообщение:
     ```json
@@ -232,7 +250,8 @@ API данного видеосервиса организовано следу�
     * User not authorized! - Пользователь не авторизован
 12. #### **Список ботов пользователя**
     ```http
-        GET /api/v1/user/bots HTTP/1.1
+    GET /api/v1/user/bots HTTP/1.1
+    Accept: application/json
     ```
     В случае успеха возврашается сообщение:
     ```json
@@ -249,7 +268,8 @@ API данного видеосервиса организовано следу�
 ### Streaming
 1. **Подписан ли пользователь**
     ```http
-        GET /api/v1/stream/<streamer>/subscribers/contains HTTP/1.1
+    GET /api/v1/stream/<streamer>/subscribers/contains HTTP/1.1
+    Accept: application/json
     ```
     В случае успеха возврашается сообщение:
     ```json5
@@ -262,7 +282,8 @@ API данного видеосервиса организовано следу�
     * Streamer does not exist! - Стримера не существует
 2. **Количество подписанных пользователей**
     ```http
-        GET /api/v1/stream/<streamer>/subscribers/count HTTP/1.1
+    GET /api/v1/stream/<streamer>/subscribers/count HTTP/1.1
+    Accept: application/json
     ```
     В случае успеха возврашается сообщение:
     ```json5
@@ -275,7 +296,8 @@ API данного видеосервиса организовано следу�
     * Streamer does not exist! - Стримера не существует
 3. **Подписка на стримера**
     ```http
-        POST /api/v1/stream/<streamer>/subscribers/subscribe HTTP/1.1
+    POST /api/v1/stream/<streamer>/subscribers/subscribe HTTP/1.1
+    Accept: application/json
     ```
     В случае успеха возврашается сообщение:
     ```json
@@ -289,7 +311,8 @@ API данного видеосервиса организовано следу�
     * User not authorized! - Пользователь не авторизован
 4. **Отписка от стримера**
     ```http
-        POST /api/v1/stream/<streamer>/subscribers/unsubscribe HTTP/1.1
+    POST /api/v1/stream/<streamer>/subscribers/unsubscribe HTTP/1.1
+    Accept: application/json
     ```
     В случае успеха возврашается сообщение:
     ```json
@@ -303,7 +326,8 @@ API данного видеосервиса организовано следу�
     * User not authorized! - Пользователь не авторизован
 5. **Подключение к стриму**
     ```http
-        POST /api/v1/stream/<streamer>/viewers/connect HTTP/1.1
+    POST /api/v1/stream/<streamer>/viewers/connect HTTP/1.1
+    Accept: application/json
     ```
     В случае успеха возврашается сообщение:
     ```json
@@ -316,7 +340,8 @@ API данного видеосервиса организовано следу�
     * Streamer does not exist! - Стримера не существует
 6. **Отключение от стрима**
     ```http
-        POST /api/v1/stream/<streamer>/viewers/disconnect HTTP/1.1
+    POST /api/v1/stream/<streamer>/viewers/disconnect HTTP/1.1
+    Accept: application/json
     ```
     В случае успеха возврашается сообщение:
     ```json
@@ -329,7 +354,8 @@ API данного видеосервиса организовано следу�
     * Streamer does not exist! - Стримера не существует
 7. **Количество зрителей на стриме**
     ```http
-        GET /api/v1/stream/<streamer>/viewers/count HTTP/1.1
+    GET /api/v1/stream/<streamer>/viewers/count HTTP/1.1
+    Accept: application/json
     ```
     В случае успеха возврашается сообщение:
     ```json5
@@ -342,7 +368,8 @@ API данного видеосервиса организовано следу�
     * Streamer does not exist! - Стримера не существует
 8. **Список сообщений в чате**
     ```http
-        GET /api/v1/stream/<streamer>/chat/list?limit=<limit>&end_timestamp=<timestamp>&start_timestamp=<timestamp> HTTP/1.1
+    GET /api/v1/stream/<streamer>/chat/list?limit=<limit>&end_timestamp=<timestamp>&start_timestamp=<timestamp> HTTP/1.1
+    Accept: application/json
     ```
     В случае успеха возврашается сообщение:
     ```json5
@@ -366,10 +393,12 @@ API данного видеосервиса организовано следу�
     * Streamer does not exist! - Стримера не существует
 9. **Отправка сообщения в чат**
     ```http
-        POST /api/v1/stream/<streamer>/chat/send HTTP/1.1
-        Body: {
-            "message": "message"
-        }
+    POST /api/v1/stream/<streamer>/chat/send HTTP/1.1
+    Content-Type: application/json
+    Accept: application/json
+    Body: {
+        "message": "message"
+    }
     ```
     В случае успеха возврашается сообщение:
     ```json5
@@ -390,6 +419,7 @@ API данного видеосервиса организовано следу�
     ```http
     POST /api/v1/bot/auth HTTP/1.1
     X-Api-Key: <api-key> // Api ключ для авторизации бота
+    Accept: application/json
     ``` 
     В случае успеха возврашается сообщение:
     ```json
@@ -404,6 +434,7 @@ API данного видеосервиса организовано следу�
     ```http
     POST /api/v1/bot/exit HTTP/1.1
     X-Api-Key: <api-key> // Api ключ для авторизации бота
+    Accept: application/json
     ``` 
     В случае успеха возврашается сообщение:
     ```json
@@ -418,6 +449,8 @@ API данного видеосервиса организовано следу�
 3. **Создание бота**  
      ```http
      POST /api/v1/bot/create HTTP/1.1
+     Content-Type: application/json
+     Accept: application/json
      Body: {
           "bot_username": "username",
           "bot_password": "password"
@@ -438,6 +471,8 @@ API данного видеосервиса организовано следу�
 4. **Удаление бота**  
      ```http
      POST /api/v1/bot/remove HTTP/1.1
+     Content-Type: application/json
+     Accept: application/json
      Body: {
           "bot_username": "username",
           "bot_password": "password"
