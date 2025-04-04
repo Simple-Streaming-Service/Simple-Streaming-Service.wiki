@@ -84,11 +84,7 @@ API данного видеосервиса организовано следу�
      CSRF-Token: <token> // Csrf токен для защиты от CSRF атак
      Content-Type: application/json
      Accept: application/json
-     Body: {
-          "username": "username",
-          "email": "email",
-          "password": "password"
-     }
+     Body: { "username": "username", "email": "email", "password": "password" }
      ``` 
      В случае успеха возврашается сообщение:
      ```json
@@ -104,10 +100,7 @@ API данного видеосервиса организовано следу�
      PATCH /api/v1/user/password/update HTTP/1.1
      Content-Type: application/json
      Accept: application/json
-     Body: {
-          "old_password": "old password",
-          "new_password": "new password"
-     }
+     Body: { "old_password": "old password", "new_password": "new password" }
      ``` 
      В случае успеха возврашается сообщение:
      ```json
@@ -125,9 +118,7 @@ API данного видеосервиса организовано следу�
      PATCH /api/v1/user/username/update HTTP/1.1
      Content-Type: application/json
      Accept: application/json
-     Body: {
-          "username": "new username"
-     }
+     Body: { "username": "new username" }
      ``` 
      В случае успеха возврашается сообщение:
      ```json
@@ -144,9 +135,7 @@ API данного видеосервиса организовано следу�
      PATCH /api/v1/user/email/update HTTP/1.1
      Content-Type: application/json
      Accept: application/json
-     Body: {
-          "email": "new email"
-     }
+     Body: { "email": "new email" }
      ``` 
      В случае успеха возврашается сообщение:
      ```json
@@ -163,9 +152,7 @@ API данного видеосервиса организовано следу�
      POST /api/v1/user/profile/create HTTP/1.1
      Content-Type: application/json
      Accept: application/json
-     Body: {
-          "stream_name": "name"
-     }
+     Body: { "stream_name": "name" }
      ``` 
      В случае успеха возврашается сообщение:
      ```json
@@ -213,9 +200,7 @@ API данного видеосервиса организовано следу�
     PATCH /api/v1/user/profile/name/update HTTP/1.1
     Content-Type: application/json
     Accept: application/json
-    Body: {
-        "stream_name": "new name"
-    }
+    Body: { "stream_name": "new name" }
     ``` 
     В случае успеха возврашается сообщение:
     ```json
@@ -393,9 +378,7 @@ API данного видеосервиса организовано следу�
     POST /api/v1/stream/<streamer>/chat/send HTTP/1.1
     Content-Type: application/json
     Accept: application/json
-    Body: {
-        "message": "message"
-    }
+    Body: { "message": "message" }
     ```
     В случае успеха возврашается сообщение:
     ```json5
@@ -448,10 +431,7 @@ API данного видеосервиса организовано следу�
      POST /api/v1/bot/create HTTP/1.1
      Content-Type: application/json
      Accept: application/json
-     Body: {
-          "bot_username": "username",
-          "bot_password": "password"
-     }
+     Body: { "bot_username": "username", "bot_password": "password" }
      ``` 
      В случае успеха возврашается сообщение:
      ```json
@@ -470,10 +450,7 @@ API данного видеосервиса организовано следу�
      POST /api/v1/bot/remove HTTP/1.1
      Content-Type: application/json
      Accept: application/json
-     Body: {
-          "bot_username": "username",
-          "bot_password": "password"
-     }
+     Body: { "bot_username": "username", "bot_password": "password" }
      ``` 
      В случае успеха возврашается сообщение:
      ```json
