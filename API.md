@@ -52,10 +52,7 @@ API данного видеосервиса организовано следу�
     CSRF-Token: <token> // Csrf токен для защиты от CSRF атак
     Content-Type: application/json
     Accept: application/json
-    Body: {
-        "username": "username or email",
-        "password": "password"
-    }
+    Body: { "username": "username or email", "password": "password" }
     ``` 
     В случае успеха возврашается сообщение:
     ```json
